@@ -1,0 +1,4 @@
+- The cursor follows your finger with less delay on Android 11 and newer
+- Faster start and a much smaller download
+- Updated interface libraries for smoother animations
+- You do not need to pair your computers again
