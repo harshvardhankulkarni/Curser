@@ -1,10 +1,53 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Glass trackpad slab, touch glow and cursor. Same artwork as art/icon.svg (512 grid), scaled into the 66 dp safe zone. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M40,32 L40,76 L51,66 L58,81 L65,78 L58,63 L72,63 Z" />
+    <group android:translateX="6" android:translateY="9.25" android:scaleX="0.1875" android:scaleY="0.1875">
+        <!-- soft shadow under the slab -->
+        <path android:fillColor="#331B1460" android:pathData="M160,144 h192 a48,48 0 0 1 48,48 v104 a48,48 0 0 1 -48,48 h-192 a48,48 0 0 1 -48,-48 v-104 a48,48 0 0 1 48,-48 z" />
+        <!-- glass slab -->
+        <path
+            android:pathData="M160,128 h192 a48,48 0 0 1 48,48 v104 a48,48 0 0 1 -48,48 h-192 a48,48 0 0 1 -48,-48 v-104 a48,48 0 0 1 48,-48 z"
+            android:strokeWidth="3">
+            <aapt:attr name="android:fillColor">
+                <gradient android:type="linear" android:startX="0" android:startY="128" android:endX="0" android:endY="328">
+                    <item android:offset="0" android:color="#4DFFFFFF" />
+                    <item android:offset="1" android:color="#1AFFFFFF" />
+                </gradient>
+            </aapt:attr>
+            <aapt:attr name="android:strokeColor">
+                <gradient android:type="linear" android:startX="112" android:startY="128" android:endX="400" android:endY="328">
+                    <item android:offset="0" android:color="#D9FFFFFF" />
+                    <item android:offset="0.5" android:color="#26FFFFFF" />
+                    <item android:offset="1" android:color="#73FFFFFF" />
+                </gradient>
+            </aapt:attr>
+        </path>
+        <!-- touch glow -->
+        <path android:pathData="M128,214 a100,100 0 1 0 200,0 a100,100 0 1 0 -200,0 z">
+            <aapt:attr name="android:fillColor">
+                <gradient android:type="radial" android:centerX="228" android:centerY="214" android:gradientRadius="100">
+                    <item android:offset="0" android:color="#F2E4F2FF" />
+                    <item android:offset="0.35" android:color="#997CC0FF" />
+                    <item android:offset="1" android:color="#003D9BFF" />
+                </gradient>
+            </aapt:attr>
+        </path>
+        <!-- cursor, tip on the glow -->
+        <group android:translateX="228" android:translateY="214" android:rotation="-8" android:scaleX="1.55" android:scaleY="1.55">
+            <group android:translateX="-40" android:translateY="-32">
+                <path android:fillColor="#401B1460" android:pathData="M42,38 L42,124 L63,104 L77,134 L92,127 L78,98 L106,98 Z" />
+                <path
+                    android:fillColor="#FFFFFFFF"
+                    android:strokeColor="#FFFFFFFF"
+                    android:strokeWidth="6"
+                    android:strokeLineJoin="round"
+                    android:pathData="M40,32 L40,118 L61,98 L75,128 L90,121 L76,92 L104,92 Z" />
+            </group>
+        </group>
+    </group>
 </vector>

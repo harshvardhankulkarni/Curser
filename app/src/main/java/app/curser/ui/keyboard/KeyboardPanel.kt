@@ -62,13 +62,14 @@ import app.curser.ui.theme.CurserType
 import app.curser.ui.theme.Motion
 import kotlinx.coroutines.delay
 
-private val PanelBg = Color(0xFF0B0B0D)
-private val KeyFill = Color(0xFF6B6B6B)
-private val KeyFillDown = Color(0xFF9A9A9C)
-private val SpecialFill = Color(0xFF3A3A3C)
-private val SpecialFillDown = Color(0xFF636366)
+// iOS 26 dark keyboard: cool greys that sit on the trackpad's navy gradient, rounder keys
+private val PanelBg = Color(0x66000000)
+private val KeyFill = Color(0xFF5B5D66)
+private val KeyFillDown = Color(0xFF8B8D97)
+private val SpecialFill = Color(0xFF2F313A)
+private val SpecialFillDown = Color(0xFF4C4E59)
 private val ActiveFill = Color(0xFFF2F2F7)
-private val KeyShape = RoundedCornerShape(5.dp)
+private val KeyShape = RoundedCornerShape(8.dp)
 
 private enum class Page { LETTERS, NUMBERS, SYMBOLS }
 

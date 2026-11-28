@@ -33,6 +33,11 @@ data class CurserColors(
     val segmentThumb: Color,
     val grabber: Color,
     val switchOff: Color,
+    val indigo: Color,
+    val glassFill: Color,
+    val glassRim: Color,
+    val glassEdge: Color,
+    val wash: Color,
 )
 
 val LightColors = CurserColors(
@@ -53,6 +58,11 @@ val LightColors = CurserColors(
     segmentThumb = Color(0xFFFFFFFF),
     grabber = Color(0x4D3C3C43),
     switchOff = Color(0xFFE9E9EA),
+    indigo = Color(0xFF5856D6),
+    glassFill = Color(0xC7FFFFFF),
+    glassRim = Color(0xFFFFFFFF),
+    glassEdge = Color(0x14000000),
+    wash = Color(0x330A84FF),
 )
 
 val DarkColors = CurserColors(
@@ -73,6 +83,11 @@ val DarkColors = CurserColors(
     segmentThumb = Color(0xFF636366),
     grabber = Color(0x4DEBEBF5),
     switchOff = Color(0xFF39393D),
+    indigo = Color(0xFF5E5CE6),
+    glassFill = Color(0x2EFFFFFF),
+    glassRim = Color(0x59FFFFFF),
+    glassEdge = Color(0x0FFFFFFF),
+    wash = Color(0x4D0A84FF),
 )
 
 /** Sheets sit one elevation level above the page, so cells get the lighter fill. */
@@ -100,6 +115,7 @@ object CurserType {
     val Title = TextStyle(fontSize = 22.sp, lineHeight = 28.sp, fontWeight = FontWeight.Bold, letterSpacing = (-0.4).sp)
     val Headline = TextStyle(fontSize = 17.sp, lineHeight = 22.sp, fontWeight = FontWeight.SemiBold, letterSpacing = (-0.4).sp)
     val Body = TextStyle(fontSize = 17.sp, lineHeight = 22.sp, fontWeight = FontWeight.Normal, letterSpacing = (-0.4).sp)
+    val SectionHeader = TextStyle(fontSize = 15.sp, lineHeight = 20.sp, fontWeight = FontWeight.SemiBold, letterSpacing = (-0.2).sp)
     val Footnote = TextStyle(fontSize = 13.sp, lineHeight = 18.sp, fontWeight = FontWeight.Normal, letterSpacing = (-0.1).sp)
     val Caption = TextStyle(fontSize = 12.sp, lineHeight = 16.sp, fontWeight = FontWeight.Normal)
 }
@@ -112,5 +128,7 @@ object Motion {
     fun <T> bouncy(): SpringSpec<T> = spring(dampingRatio = 0.6f, stiffness = Spring.StiffnessMediumLow)
 }
 
-val TrackpadBackground = Color(0xFF050507)
+/** Trackpad page: deep navy at the top fading to near black, so the glass slab and controls read as glass. */
+val TrackpadTop = Color(0xFF111735)
+val TrackpadBottom = Color(0xFF05060C)
 val GlowBlue = Color(0xFF3D9BFF)

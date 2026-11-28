@@ -49,7 +49,7 @@ app/build/outputs/apk/debug/app-debug.apk
 gradlew testDebugUnitTest
 ```
 
-This runs 46 JVM unit tests. They need no phone or emulator.
+This runs 46 JVM unit tests, plus the screenshot test described below, which is skipped unless you ask for it. They need no phone or emulator.
 
 | Test file | Covers |
 |---|---|
@@ -59,6 +59,23 @@ This runs 46 JVM unit tests. They need no phone or emulator.
 | `app/src/test/java/app/curser/core/HostDetectorTest.kt` | Host system detection |
 | `app/src/test/java/app/curser/core/KeyMapTest.kt` | Characters to keys, shortcut lists |
 | `app/src/test/java/app/curser/ui/keyboard/StickyModsTest.kt` | Sticky modifier states |
+
+## Screenshots without a phone
+
+```
+gradlew testDebugUnitTest -Pscreenshots --tests app.curser.ui.ScreenshotTest
+```
+
+This renders the main screens with Robolectric to `app/build/screenshots/` at 1200 x 2400 px, the size used for the Google Play phone screenshots. A normal test run skips them.
+
+The Play Store icon and feature graphic are drawn in `art/icon.svg` and `art/feature-graphic.html`. To render them again, open each in headless Chrome:
+
+```
+chrome --headless=new --screenshot=icon-512.png --window-size=512,512 art/icon.svg
+chrome --headless=new --screenshot=feature-graphic.png --window-size=1024,500 art/feature-graphic.html
+```
+
+The finished store images are in `fastlane/metadata/android/en-US/images/`.
 
 ## Release build and signing
 

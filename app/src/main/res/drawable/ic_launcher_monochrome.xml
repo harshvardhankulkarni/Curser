@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Themed icon (Android 13+): slab outline and cursor in one colour; the system tints it. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group android:translateX="6" android:translateY="9.25" android:scaleX="0.1875" android:scaleY="0.1875">
+        <path
+            android:fillColor="#00000000"
+            android:strokeColor="#FF000000"
+            android:strokeWidth="14"
+            android:pathData="M160,128 h192 a48,48 0 0 1 48,48 v104 a48,48 0 0 1 -48,48 h-192 a48,48 0 0 1 -48,-48 v-104 a48,48 0 0 1 48,-48 z" />
+        <group android:translateX="228" android:translateY="214" android:rotation="-8" android:scaleX="1.55" android:scaleY="1.55">
+            <group android:translateX="-40" android:translateY="-32">
+                <path
+                    android:fillColor="#FF000000"
+                    android:strokeColor="#FF000000"
+                    android:strokeWidth="6"
+                    android:strokeLineJoin="round"
+                    android:pathData="M40,32 L40,118 L61,98 L75,128 L90,121 L76,92 L104,92 Z" />
+            </group>
+        </group>
+    </group>
+</vector>

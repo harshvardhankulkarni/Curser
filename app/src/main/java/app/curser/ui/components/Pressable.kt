@@ -1,7 +1,6 @@
 package app.curser.ui.components
 
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
@@ -63,7 +62,7 @@ fun GlyphButton(
             .size(44.dp)
             .pressable(onClick = onClick)
             .semantics { this.contentDescription = description }
-            .background(background, CircleShape),
+            .glass(CircleShape, background, Color.White.copy(alpha = 0.32f), Color.White.copy(alpha = 0.04f)),
         contentAlignment = Alignment.Center,
     ) {
         GlyphIcon(glyph, tint, size = 22.dp)

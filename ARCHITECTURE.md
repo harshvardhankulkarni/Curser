@@ -48,7 +48,7 @@ An owner writes only its own files. UI calls CORE only through section 4. CORE n
   - `VIBRATE`
   - `<uses-feature android:name="android.hardware.bluetooth" android:required="true"/>`
 - One activity: `app.curser.MainActivity`, exported launcher, `android:screenOrientation="fullUser"` (v2: was portrait), `android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"`, theme `@style/Theme.Curser` (a `Theme.Material.NoActionBar` / `android:Theme.Material.Light.NoActionBar` descendant with transparent system bars; no AppCompat dependency).
-- App label `Curser`. Adaptive launcher icon drawn as vector XML: white cursor arrow on an iOS-blue (#0A84FF to #5E5CE6) gradient.
+- App label `Curser`. Adaptive launcher icon drawn as vector XML: a white cursor whose tip touches a blue touch glow on a glass trackpad slab, on a blue-to-violet (#2E8BFF to #6A4BE0) gradient, with a monochrome layer for themed icons. `art/icon.svg` holds the same artwork for the 512 px Play Store icon.
 
 ## 4. Core API (CORE implements, UI consumes)
 
@@ -325,16 +325,17 @@ iOS look and motion on Android. Follow system light/dark. No Material ripple, no
 - Tokens: iOS system colours (blue `#007AFF` light / `#0A84FF` dark, grouped background `#F2F2F7` / `#000000`, cell `#FFFFFF` / `#1C1C1E`, separator, secondary label). Type scale: Large Title 34 bold, Title 22 bold, Headline 17 semibold, Body 17, Footnote 13, Caption 12. Tight letter spacing on titles. System font.
 - Motion: springs everywhere (`dampingRatio ≈ 0.8`, medium-low stiffness). Press state = scale 0.97 + dim. Push navigation = new screen slides in from the right, old screen shifts left 30 % and dims; back reverses. Sheets rise from the bottom with a grabber and drag-to-dismiss.
 - Components to build: grouped inset list + cell, iOS switch, segmented control with sliding thumb, slider, bottom sheet, nav bar with large title, status pill.
+- iOS 26 "Liquid Glass" styling: `Modifier.glass` (translucent fill plus a rim that is brightest at the top edge; no backdrop blur). Inset-grouped sections have a 26 dp radius and Title Case headers (15 sp semibold), with no all-caps text. Cells are at least 52 dp tall. Switches are 64 x 28 dp with a 38 x 24 dp pill thumb. Segmented controls are capsules. Sliders have a 6 dp track and a pill thumb. Primary buttons are blue-to-indigo capsules. Pages have a soft brand-colour wash behind the large title, and the collapsed nav bar fades into the content instead of ending in a separator. Sheets float 8 dp clear of the screen edges with a 34 dp radius, and close with a round blue checkmark button labelled "Done".
 - Icons: draw the few needed glyphs (chevron, gear, laptop, tablet, bluetooth, checkmark, plus) as `ImageVector` or Canvas paths. Do not add an icon dependency.
 
 Screens:
 1. **Devices** (home). Large title "Curser".
    - `BtStatus` banners: `NO_PERMISSION` → "Allow Bluetooth" button (requests `BLUETOOTH_CONNECT` + `BLUETOOTH_ADVERTISE` on API 31+). `DISABLED` → "Turn On Bluetooth" (`BluetoothAdapter.ACTION_REQUEST_ENABLE`). `UNSUPPORTED` → plain explanation that this phone cannot act as a Bluetooth input device. Call `controller.refresh()` after each result.
-   - Section "MY DEVICES": bonded hosts, each with an OS glyph, name, OS label, and a spinner or "Connected". Tap → `connect(address)`.
-   - Row "Pair New Device": fires `BluetoothAdapter.ACTION_REQUEST_DISCOVERABLE` (300 s) and opens a sheet with pairing steps per OS (segmented Mac / Windows / iPad). The sheet must state: if the phone was paired with this computer before installing Curser, remove ("Forget") the pairing on both sides and pair again while this screen is open.
+   - Section "My Devices": bonded hosts, each with an OS glyph, name, OS label, and a spinner or "Connected". Tap → `connect(address)`.
+   - Capsule button "Pair New Device", below the list: fires `BluetoothAdapter.ACTION_REQUEST_DISCOVERABLE` (300 s) and opens a sheet with pairing steps per OS (segmented Mac / Windows / iPad). The sheet must state: if the phone was paired with this computer before installing Curser, remove ("Forget") the pairing on both sides and pair again while this screen is open.
    - When `connection` becomes `Connected`, push the Trackpad screen automatically.
 2. **Trackpad**. Immersive sticky full screen (hide status and navigation bars, so Android edge gestures do not steal swipes), keep screen on.
-   - Whole screen is the touch surface, near-black with a soft glow under each finger that springs out on lift.
+   - Whole screen below the top bar is the touch surface, on a navy-to-black gradient. A glass slab (10 dp inset, 28 dp radius) shows where the pad is, but it is only a visual: the hit area is the whole surface. A soft glow appears under each finger and springs out on lift.
    - Convert pointer positions from px to dp and call `controller.onTouch(TouchFrame(uptimeMillis, pressedPointers))` on every pointer event, including the final empty frame.
    - Top centre: a pill in the style of Dynamic Island. Idle = host name + OS glyph. On each `Feedback` it springs wider, shows the label for about 900 ms, then springs back.
    - Top left: back chevron (calls `disconnect()` and pops). Top right: gear (opens Settings sheet). These two controls sit outside the gesture surface hit area.
@@ -432,7 +433,7 @@ Layout:
 - The trackpad surface keeps working unchanged in the space left. Its `onSizeChanged` already sends an empty frame.
 - Pad for `displayCutout` and the bottom edge like the top bar does.
 
-Panel, top to bottom. Look: iOS dark keyboard (key `#6B6B6B`-style grey on near-black, special keys darker, 5 dp corner radius, press = lighter fill, no ripple). Reuse `Pressable`/theme tokens where they fit.
+Panel, top to bottom. Look: iOS 26 dark keyboard (cool grey `#5B5D66` keys on a translucent panel over the trackpad gradient, special keys `#2F313A`, 8 dp corner radius, press = lighter fill, no ripple). Reuse `Pressable`/theme tokens where they fit.
 1. **Shortcut strip**, horizontally scrollable chips from `controller.shortcuts(os)`. Tap → `tapKey(mods, usage)`.
 2. **Function strip**, horizontally scrollable: `esc F1..F12 PrtSc Ins Del Home End PgUp PgDn`.
 3. **Modifier row**: Ctrl, Alt, Win, Tab, `← ↑ ↓ →`. Labels on Mac and iPad: `control`, `option`, `cmd`. On Windows: `Ctrl`, `Alt`, `Win`.

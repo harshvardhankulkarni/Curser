@@ -39,7 +39,7 @@ fun SettingsSheet(
 
         val hostIndex = if (state.hostOsOverridden) 1 + HostOs.entries.indexOf(state.hostOs) else 0
         GroupedSection(
-            header = "COMPUTER",
+            header = "Computer",
             footer = if (state.hostOsOverridden) {
                 "Using ${state.hostOs.label}, chosen by you. Pick Auto to detect it again."
             } else {
@@ -55,7 +55,7 @@ fun SettingsSheet(
             }
         }
 
-        GroupedSection(header = "SPEED") {
+        GroupedSection(header = "Speed") {
             SliderCell(
                 title = "Tracking Speed",
                 valueText = formatSpeed(settings.pointerSpeed),
@@ -73,7 +73,7 @@ fun SettingsSheet(
             )
         }
 
-        GroupedSection(header = "BEHAVIOR") {
+        GroupedSection(header = "Behavior") {
             SwitchCell("Natural Scrolling", settings.naturalScroll) { v ->
                 controller.updateSettings { it.copy(naturalScroll = v) }
             }
@@ -97,7 +97,7 @@ fun SettingsSheet(
             }
         }
 
-        GroupedSection(header = "DISPLAY") {
+        GroupedSection(header = "Display") {
             Column(Modifier.padding(horizontal = 12.dp, vertical = 4.dp)) {
                 SegmentedControl(
                     options = ORIENTATION_OPTIONS,
@@ -108,7 +108,7 @@ fun SettingsSheet(
         }
 
         val rows = controller.gestureGuide(state.hostOs)
-        GroupedSection(header = "GESTURES ON ${state.hostOs.label.uppercase(Locale.ROOT)}") {
+        GroupedSection(header = "Gestures on ${state.hostOs.label}") {
             rows.forEachIndexed { i, row ->
                 if (i > 0) CellDivider()
                 Cell {

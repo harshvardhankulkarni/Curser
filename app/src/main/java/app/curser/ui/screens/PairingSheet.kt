@@ -63,7 +63,7 @@ fun PairingSheet(visible: Boolean, onDismiss: () -> Unit, initialOs: HostOs) {
                 )
             }
         }
-        GroupedSection(header = "ON YOUR ${os.label.uppercase()}") {
+        GroupedSection(header = "On Your ${os.label}") {
             stepsFor(os).forEachIndexed { i, text ->
                 if (i > 0) CellDivider(startInset = 56.dp)
                 Cell {
@@ -78,7 +78,7 @@ fun PairingSheet(visible: Boolean, onDismiss: () -> Unit, initialOs: HostOs) {
                 }
             }
         }
-        GroupedSection(header = "ALREADY PAIRED BEFORE?") {
+        GroupedSection(header = "Already Paired Before?") {
             Row(
                 Modifier.fillMaxWidth().padding(16.dp),
                 horizontalArrangement = Arrangement.Start,

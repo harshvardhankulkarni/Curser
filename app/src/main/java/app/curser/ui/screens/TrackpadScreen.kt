@@ -22,7 +22,6 @@ import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -55,7 +54,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
@@ -79,12 +81,14 @@ import app.curser.core.TrackpadController
 import app.curser.ui.components.Glyph
 import app.curser.ui.components.GlyphButton
 import app.curser.ui.components.GlyphIcon
+import app.curser.ui.components.glass
 import app.curser.ui.components.glyph
 import app.curser.ui.keyboard.KeyboardPanel
 import app.curser.ui.theme.CurserType
 import app.curser.ui.theme.GlowBlue
 import app.curser.ui.theme.Motion
-import app.curser.ui.theme.TrackpadBackground
+import app.curser.ui.theme.TrackpadBottom
+import app.curser.ui.theme.TrackpadTop
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
@@ -130,7 +134,7 @@ fun TrackpadScreen(
     Column(
         modifier
             .fillMaxSize()
-            .background(TrackpadBackground)
+            .background(Brush.verticalGradient(listOf(TrackpadTop, TrackpadBottom)))
             // keeps stray touches from reaching the screen underneath
             .pointerInput(Unit) { awaitPointerEventScope { while (true) awaitPointerEvent() } },
     ) {
@@ -211,6 +215,18 @@ fun TrackpadScreen(
                 },
         ) {
             Canvas(Modifier.fillMaxSize()) {
+                // the glass slab is only a visual: touches anywhere on the surface still count
+                val inset = 10.dp.toPx()
+                val slab = Size(size.width - inset * 2, size.height - inset * 2)
+                val radius = CornerRadius(28.dp.toPx())
+                drawRoundRect(
+                    Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.075f), Color.White.copy(alpha = 0.025f))),
+                    Offset(inset, inset), slab, radius,
+                )
+                drawRoundRect(
+                    Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.22f), Color.White.copy(alpha = 0.04f), Color.White.copy(alpha = 0.08f))),
+                    Offset(inset, inset), slab, radius, style = Stroke(1.dp.toPx()),
+                )
                 val base = 96.dp.toPx()
                 for (g in glows) {
                     val a = g.alpha.value.coerceIn(0f, 1f)
@@ -276,9 +292,7 @@ private fun StatusPill(deviceName: String, os: HostOs, label: String?, modifier:
         modifier
             .width(width)
             .height(height)
-            .clip(CircleShape)
-            .background(Color.Black)
-            .border(0.5.dp, Color.White.copy(alpha = 0.14f), CircleShape)
+            .glass(CircleShape, Color.Black, Color.White.copy(alpha = 0.26f), Color.White.copy(alpha = 0.06f))
             .semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite }
             .padding(horizontal = 14.dp),
         contentAlignment = Alignment.Center,

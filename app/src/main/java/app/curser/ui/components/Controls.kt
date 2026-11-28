@@ -23,12 +23,13 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -39,7 +40,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
@@ -63,17 +66,17 @@ import kotlin.math.sin
 fun IosSwitch(checked: Boolean, modifier: Modifier = Modifier) {
     val colors = CurserTheme.colors
     val track by animateColorAsState(if (checked) colors.green else colors.switchOff, Motion.snappy(), label = "swTrack")
-    val thumbX by animateDpAsState(if (checked) 20.dp else 0.dp, Motion.snappy(), label = "swThumb")
+    val thumbX by animateDpAsState(if (checked) 22.dp else 0.dp, Motion.bouncy(), label = "swThumb")
     Box(
         modifier
-            .size(51.dp, 31.dp)
+            .size(64.dp, 28.dp)
             .background(track, CircleShape)
             .padding(2.dp),
     ) {
         Box(
             Modifier
                 .offset(x = thumbX)
-                .size(27.dp)
+                .size(38.dp, 24.dp)
                 .shadow(3.dp, CircleShape)
                 .background(Color.White, CircleShape),
         )
@@ -88,16 +91,16 @@ fun SegmentedControl(
     modifier: Modifier = Modifier,
 ) {
     val colors = CurserTheme.colors
-    // 44 dp tall hit area around a 32 dp track
+    // 44 dp tall hit area around a 36 dp track
     BoxWithConstraints(modifier.fillMaxWidth().height(44.dp).selectableGroup()) {
         val segW = (maxWidth - 4.dp) / options.size
-        val thumbX by animateDpAsState(2.dp + segW * selectedIndex, Motion.snappy(), label = "segX")
+        val thumbX by animateDpAsState(2.dp + segW * selectedIndex, Motion.bouncy(), label = "segX")
         Box(
             Modifier
                 .align(Alignment.Center)
                 .fillMaxWidth()
-                .height(32.dp)
-                .clip(RoundedCornerShape(9.dp))
+                .height(36.dp)
+                .clip(CircleShape)
                 .background(colors.fill),
         )
         Box(
@@ -105,9 +108,9 @@ fun SegmentedControl(
                 .align(Alignment.CenterStart)
                 .offset(x = thumbX)
                 .width(segW)
-                .height(28.dp)
-                .shadow(2.dp, RoundedCornerShape(7.dp))
-                .background(colors.segmentThumb, RoundedCornerShape(7.dp)),
+                .height(32.dp)
+                .shadow(2.dp, CircleShape)
+                .background(colors.segmentThumb, CircleShape),
         )
         Row(Modifier.fillMaxSize().padding(horizontal = 2.dp)) {
             options.forEachIndexed { i, label ->
@@ -149,7 +152,8 @@ fun IosSlider(
 ) {
     val colors = CurserTheme.colors
     val onChange by rememberUpdatedState(onValueChange)
-    val thumb = 28.dp
+    val thumb = 38.dp
+    val thumbH = 24.dp
     BoxWithConstraints(
         modifier
             .fillMaxWidth()
@@ -182,29 +186,49 @@ fun IosSlider(
         val span = valueRange.endInclusive - valueRange.start
         val fraction = ((value - valueRange.start) / span).coerceIn(0f, 1f)
         val x = (maxWidth - thumb) * fraction
-        Box(Modifier.fillMaxWidth().height(4.dp).clip(CircleShape).background(colors.track))
-        Box(Modifier.width(x + thumb / 2).height(4.dp).clip(CircleShape).background(colors.blue))
+        Box(Modifier.fillMaxWidth().height(6.dp).clip(CircleShape).background(colors.track))
+        Box(Modifier.width(x + thumb / 2).height(6.dp).clip(CircleShape).background(colors.blue))
         Box(
             Modifier
                 .offset(x = x)
-                .size(thumb)
+                .size(thumb, thumbH)
                 .shadow(3.dp, CircleShape)
                 .background(Color.White, CircleShape),
         )
     }
 }
 
+/** Prominent capsule: tinted glass in the accent colour. */
 @Composable
-fun PrimaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
+fun PrimaryButton(
+    text: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    glyph: Glyph? = null,
+    enabled: Boolean = true,
+) {
     val colors = CurserTheme.colors
-    Box(
+    Row(
         modifier
             .fillMaxWidth()
-            .heightIn(min = 50.dp)
-            .pressable(onClick = onClick)
-            .background(colors.blue, RoundedCornerShape(14.dp)),
-        contentAlignment = Alignment.Center,
+            .heightIn(min = 52.dp)
+            .pressable(enabled = enabled, onClick = onClick)
+            .shadow(8.dp, CircleShape, ambientColor = colors.blue, spotColor = colors.blue)
+            .glass(
+                CircleShape,
+                fill = Color.Transparent,
+                rim = Color.White.copy(alpha = 0.55f),
+                edge = Color.White.copy(alpha = 0.05f),
+            )
+            .background(Brush.horizontalGradient(listOf(colors.blue, lerp(colors.blue, colors.indigo, 0.6f))))
+            .padding(horizontal = 20.dp),
+        horizontalArrangement = Arrangement.Center,
+        verticalAlignment = Alignment.CenterVertically,
     ) {
+        if (glyph != null) {
+            GlyphIcon(glyph, Color.White, size = 20.dp)
+            Spacer(Modifier.width(8.dp))
+        }
         Text(text, style = CurserType.Headline, color = Color.White)
     }
 }

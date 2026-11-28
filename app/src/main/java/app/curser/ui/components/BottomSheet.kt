@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -36,7 +35,9 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
@@ -48,6 +49,8 @@ import app.curser.ui.theme.LocalColors
 import app.curser.ui.theme.Motion
 import app.curser.ui.theme.forSheet
 import kotlinx.coroutines.launch
+
+private val SheetShape = RoundedCornerShape(34.dp)
 
 /**
  * In-composition sheet (no Dialog window, so immersive mode survives).
@@ -121,13 +124,17 @@ fun BottomSheet(
                     .widthIn(max = 560.dp)
                     .fillMaxWidth()
                     .heightIn(max = maxSheet)
+                    // measured with the outer gap, so a closed sheet slides fully off screen
                     .onSizeChanged { heightPx = it.height.toFloat() }
                     .graphicsLayer {
                         translationY = ((1f - frac.value) * heightPx + dragPx).coerceAtLeast(0f)
                         alpha = if (heightPx == 0f) 0f else 1f
                     }
-                    .clip(RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp))
-                    .background(sheetColors.background)
+                    // iOS 26 sheets float clear of the screen edges
+                    .navigationBarsPadding()
+                    .padding(8.dp)
+                    .shadow(24.dp, SheetShape)
+                    .glass(SheetShape, sheetColors.background, sheetColors.glassRim, sheetColors.glassEdge)
                     // swallow taps so they never reach the scrim
                     .pointerInput(Unit) { awaitPointerEventScope { while (true) awaitPointerEvent() } },
             ) {
@@ -145,33 +152,40 @@ fun BottomSheet(
                         )
                     },
                 ) {
-                    Box(Modifier.fillMaxWidth().height(24.dp), contentAlignment = Alignment.Center) {
+                    Box(Modifier.fillMaxWidth().height(16.dp), contentAlignment = Alignment.Center) {
                         Box(Modifier.size(36.dp, 5.dp).background(sheetColors.grabber, CircleShape))
                     }
-                    Box(Modifier.fillMaxWidth().height(44.dp)) {
+                    Box(Modifier.fillMaxWidth().height(48.dp).padding(horizontal = 10.dp)) {
                         Text(
                             title,
                             style = CurserType.Headline,
                             color = sheetColors.label,
                             modifier = Modifier.align(Alignment.Center),
                         )
+                        // iOS 26 confirm button: a round tinted glass checkmark
                         Box(
                             Modifier
                                 .align(Alignment.CenterEnd)
-                                .defaultMinSize(minWidth = 44.dp, minHeight = 44.dp)
+                                .size(44.dp)
                                 .pressable { close() }
-                                .padding(horizontal = 16.dp),
+                                .semantics { contentDescription = "Done" },
                             contentAlignment = Alignment.Center,
                         ) {
-                            Text("Done", style = CurserType.Headline, color = sheetColors.blue)
+                            Box(
+                                Modifier
+                                    .size(36.dp)
+                                    .glass(CircleShape, sheetColors.blue, Color.White.copy(alpha = 0.5f), Color.White.copy(alpha = 0.05f)),
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                GlyphIcon(Glyph.Check, Color.White, size = 20.dp)
+                            }
                         }
                     }
                 }
                 Column(
                     Modifier
                         .weight(1f, fill = false)
-                        .verticalScroll(rememberScrollState())
-                        .navigationBarsPadding(),
+                        .verticalScroll(rememberScrollState()),
                 ) {
                     Spacer(Modifier.height(8.dp))
                     content()

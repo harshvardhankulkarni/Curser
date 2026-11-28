@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2E8BFF"/>
+      <stop offset="0.55" stop-color="#4A63F0"/>
+      <stop offset="1" stop-color="#6A4BE0"/>
+    </linearGradient>
+    <radialGradient id="sheen" cx="0.22" cy="0.12" r="0.75">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.30"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.10"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.85"/>
+      <stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0.15"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.45"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#E4F2FF" stop-opacity="0.95"/>
+      <stop offset="0.35" stop-color="#7CC0FF" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#3D9BFF" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#1B1460" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <rect width="512" height="512" fill="url(#sheen)"/>
+  <!-- glass trackpad slab -->
+  <g filter="url(#shadow)">
+    <rect x="112" y="128" width="288" height="200" rx="48" fill="url(#glass)"/>
+  </g>
+  <rect x="113.5" y="129.5" width="285" height="197" rx="46.5" fill="none" stroke="url(#rim)" stroke-width="3"/>
+  <!-- finger glow where the cursor tip lands -->
+  <circle cx="228" cy="214" r="100" fill="url(#glow)"/>
+  <!-- cursor arrow, tip on the glow -->
+  <g filter="url(#shadow)" transform="translate(228 214) rotate(-8) scale(1.55) translate(-40 -32)">
+    <path d="M40,32 L40,118 L61,98 L75,128 L90,121 L76,92 L104,92 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round"/>
+  </g>
+</svg>

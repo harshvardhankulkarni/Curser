@@ -43,7 +43,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
@@ -55,6 +57,9 @@ import androidx.compose.ui.unit.dp
 import app.curser.ui.theme.CurserTheme
 import app.curser.ui.theme.CurserType
 import app.curser.ui.theme.Motion
+
+/** iOS 26 inset-grouped corner radius. */
+val SectionShape = RoundedCornerShape(26.dp)
 
 @Composable
 fun GroupedSection(
@@ -68,13 +73,13 @@ fun GroupedSection(
         if (header != null) {
             Text(
                 header,
-                style = CurserType.Footnote,
+                style = CurserType.SectionHeader,
                 color = colors.secondary,
-                modifier = Modifier.padding(start = 16.dp, bottom = 6.dp).semantics { heading() },
+                modifier = Modifier.padding(start = 16.dp, bottom = 8.dp).semantics { heading() },
             )
         }
         Column(
-            Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(colors.cell),
+            Modifier.fillMaxWidth().clip(SectionShape).background(colors.cell),
             content = content,
         )
         if (footer != null) {
@@ -115,7 +120,7 @@ fun Cell(
     var m: Modifier = modifier
         .fillMaxWidth()
         .graphicsLayer { alpha = if (enabled) 1f else 0.4f }
-        .heightIn(min = 44.dp)
+        .heightIn(min = 52.dp)
         .drawBehind { if (hl > 0f) drawRect(colors.highlight, alpha = hl) }
     if (onClick != null) {
         m = m.clickable(
@@ -127,7 +132,7 @@ fun Cell(
         )
     }
     Row(
-        m.padding(horizontal = 16.dp, vertical = 8.dp),
+        m.padding(horizontal = 16.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
         content = content,
     )
@@ -176,7 +181,9 @@ fun SliderCell(
 @Composable
 fun IconTile(glyph: Glyph, color: Color, modifier: Modifier = Modifier) {
     Box(
-        modifier.size(30.dp).background(color, RoundedCornerShape(7.dp)),
+        modifier
+            .size(32.dp)
+            .background(Brush.verticalGradient(listOf(lerp(color, Color.White, 0.22f), color)), RoundedCornerShape(9.dp)),
         contentAlignment = Alignment.Center,
     ) {
         GlyphIcon(glyph, Color.White, size = 18.dp)
@@ -208,7 +215,7 @@ fun LargeTitleScaffold(
     val collapsed by remember { derivedStateOf { scroll.value > threshold } }
     val barAlpha by animateFloatAsState(if (collapsed) 1f else 0f, Motion.snappy(), label = "navBar")
 
-    Box(modifier.fillMaxSize().background(colors.background)) {
+    Box(modifier.fillMaxSize().background(colors.background).ambientWash()) {
         Column(
             Modifier
                 .fillMaxSize()
@@ -234,13 +241,14 @@ fun LargeTitleScaffold(
                 .align(Alignment.TopCenter)
                 .fillMaxWidth()
                 .graphicsLayer { alpha = barAlpha }
-                .background(colors.background),
+                // iOS 26 scroll edge: content fades out under the title instead of meeting a hard line
+                .background(Brush.verticalGradient(listOf(colors.background, colors.background.copy(alpha = 0.92f), Color.Transparent))),
         ) {
             Spacer(Modifier.windowInsetsTopHeight(WindowInsets.statusBars))
             Box(Modifier.fillMaxWidth().height(44.dp), contentAlignment = Alignment.Center) {
                 Text(title, style = CurserType.Headline, color = colors.label)
             }
-            Box(Modifier.fillMaxWidth().height(0.5.dp).background(colors.separator))
+            Spacer(Modifier.height(16.dp))
         }
     }
 }

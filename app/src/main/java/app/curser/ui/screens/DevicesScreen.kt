@@ -66,7 +66,7 @@ fun DevicesScreen(
         }
 
         val ready = state.bt == BtStatus.READY
-        GroupedSection(header = "MY DEVICES") {
+        GroupedSection(header = "My Devices") {
             if (state.bonded.isEmpty()) {
                 EmptyDevices()
             } else {
@@ -78,14 +78,15 @@ fun DevicesScreen(
         }
 
         val canPair = state.bt != BtStatus.UNSUPPORTED && state.bt != BtStatus.NO_PERMISSION
-        GroupedSection(
-            footer = "Curser turns this phone into a Bluetooth trackpad for your Mac, Windows PC or iPad. Nothing to install on the computer.",
-        ) {
-            Cell(onClick = onPairNew, enabled = canPair) {
-                IconTile(Glyph.Plus, colors.blue)
-                Spacer(Modifier.width(12.dp))
-                Text("Pair New Device", style = CurserType.Body, color = colors.blue, modifier = Modifier.weight(1f))
-            }
+        Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 24.dp)) {
+            PrimaryButton("Pair New Device", onPairNew, glyph = Glyph.Plus, enabled = canPair)
+            Text(
+                "Curser turns this phone into a Bluetooth trackpad for your Mac, Windows PC or iPad. Nothing to install on the computer.",
+                style = CurserType.Footnote,
+                color = colors.secondary,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 12.dp),
+            )
         }
     }
 }
@@ -102,7 +103,7 @@ private fun DeviceCell(device: HostDevice, connection: Connection, enabled: Bool
             connection is Connection.Connecting && connection.device.address == device.address ->
                 ActivityIndicator(colors.secondary)
             connection is Connection.Connected && connection.device.address == device.address ->
-                Text("Connected", style = CurserType.Body, color = colors.secondary)
+                Text("Connected", style = CurserType.Body, color = colors.green)
             else -> GlyphIcon(Glyph.ChevronRight, colors.secondary, size = 16.dp)
         }
     }

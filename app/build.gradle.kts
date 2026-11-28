@@ -14,8 +14,8 @@ android {
         applicationId = "app.curser"
         minSdk = 28
         targetSdk = 36
-        versionCode = 2
-        versionName = "1.1"
+        versionCode = 3
+        versionName = "1.2"
     }
 
     // keystore.properties is git-ignored; without it the release build stays unsigned
@@ -47,6 +47,12 @@ android {
     buildFeatures {
         compose = true
     }
+
+    testOptions {
+        unitTests.isIncludeAndroidResources = true
+        // screenshots render only with -Pscreenshots, so the normal test run stays fast
+        unitTests.all { it.systemProperty("screenshots", project.findProperty("screenshots") ?: "") }
+    }
 }
 
 dependencies {
@@ -64,4 +70,8 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.7")
 
     testImplementation("junit:junit:4.13.2")
+    testImplementation(composeBom)
+    testImplementation("androidx.compose.ui:ui-test-junit4")
+    testImplementation("org.robolectric:robolectric:4.18.1")
+    debugImplementation("androidx.compose.ui:ui-test-manifest")
 }
