@@ -2,7 +2,11 @@
 
 This guide shows you how to pair your phone with a computer, use the trackpad and the keyboard, and fix common problems. For a short overview, see the [README](../README.md).
 
-Contents: [Pair and connect](#pair-and-connect) | [Gestures](#gestures) | [Settings](#settings) | [Keyboard](#keyboard) | [Landscape](#landscape) | [Troubleshooting](#troubleshooting) | [Limits](#limits)
+| Devices | Trackpad and keyboard | Settings |
+|---|---|---|
+| <img src="../fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="220" alt="Devices screen with three paired computers and the Pair New Device button"> | <img src="../fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" width="220" alt="Trackpad screen with the keyboard open"> | <img src="../fastlane/metadata/android/en-US/images/phoneScreenshots/4.png" width="220" alt="Trackpad settings sheet"> |
+
+Contents: [Pair and connect](#pair-and-connect) | [The trackpad screen](#the-trackpad-screen) | [Gestures](#gestures) | [Settings](#settings) | [Keyboard](#keyboard) | [Landscape](#landscape) | [Troubleshooting](#troubleshooting) | [Limits](#limits)
 
 ## Pair and connect
 
@@ -23,7 +27,7 @@ If Bluetooth permission is missing, the Curser home screen shows **Allow Bluetoo
 ### Pair a new computer
 
 1. Open Curser on the phone.
-2. Tap **Pair New Device**. Android asks to make the phone visible. Accept. The phone stays visible for 5 minutes.
+2. Tap the blue **Pair New Device** button below the device list. Android asks to make the phone visible. Accept. The phone stays visible for 5 minutes.
 3. Keep the Curser screen open. Do the steps for your computer below.
 4. When the computer shows the phone as connected or paired, the computer appears under **My Devices** in Curser.
 
@@ -45,17 +49,30 @@ On an iPad:
 1. Open Settings, then Bluetooth.
 2. Pick the phone under Other Devices.
 
-The same steps are in the **Pair New Device** sheet in the app. Use the Mac / Windows / iPad switch at the top of the sheet to see them.
+The same steps are in the **Pair New Device** sheet in the app. Use the Mac / Windows / iPad switch at the top of the sheet to see them. To close the sheet, tap the round blue checkmark at its top right, swipe the sheet down, or tap outside it.
 
 If the phone was paired with the computer before you installed Curser, remove ("Forget") the pairing on both the phone and the computer. Then pair again while the Pair New Device sheet is open.
 
 ### Connect
 
 1. Open Curser.
-2. Tap the computer under **My Devices**. A spinner shows while it connects. The row then shows **Connected**.
+2. Tap the computer under **My Devices**. A spinner shows while it connects. The row then shows **Connected** in green.
 3. The trackpad screen opens by itself when the connection is made. If the computer connects first, the trackpad opens as well.
 
 The trackpad only works while Curser is on the screen. If you leave the app, the connection stops. Tap the back arrow at the top left of the trackpad to disconnect and return to the device list.
+
+## The trackpad screen
+
+The top bar has four controls:
+
+| Control | What it does |
+|---|---|
+| Back arrow, top left | Disconnects and returns to the device list. |
+| Pill, top centre | Shows the computer's name. After a click or a gesture it briefly shows what was sent, such as **Mission Control**. |
+| Keyboard button | Shows or hides the [keyboard](#keyboard). |
+| Gear, top right | Opens the [settings](#settings). |
+
+Everything below the top bar is the trackpad. The rounded glass panel shows where the pad is, but touches near its edges count too. A blue glow follows each finger.
 
 ## Gestures
 
@@ -137,7 +154,7 @@ Tap gestures with two, three or four fingers need **Tap to Click** to be on. Kee
 
 ## Settings
 
-Tap the gear at the top right of the trackpad screen. The sheet is called **Trackpad**.
+Tap the gear at the top right of the trackpad screen. The sheet is called **Trackpad**. Changes apply at once. To close the sheet, tap the round blue checkmark at its top right, swipe the sheet down, or tap outside it.
 
 | Setting | What it does | Default |
 |---|---|---|
@@ -179,7 +196,7 @@ Ctrl, Alt, Win (Cmd) and Shift are sticky.
 2. Tap a second time: the key is locked. It stays on until you tap it again.
 3. Tap a third time: the key is off.
 
-An armed key is highlighted. A locked key is highlighted and shows a dot. Shift locked works like Caps Lock. Letters show in upper case while Shift is armed or locked. Digit and symbol keys ignore Shift, so a locked Shift does not turn `123` into `!@#`.
+An armed key turns white. A locked key turns white and shows a dot. Shift locked works like Caps Lock. Letters show in upper case while Shift is armed or locked. Digit and symbol keys ignore Shift, so a locked Shift does not turn `123` into `!@#`.
 
 A held modifier also works with the trackpad. Arm Ctrl, then tap the trackpad to send Ctrl+click.
 
@@ -235,7 +252,7 @@ Curser works in portrait and in landscape. Settings has a **Display** control: A
 
 - Check that Bluetooth is on, on both devices.
 - Tap **Pair New Device** and keep that screen open. The phone is visible for 5 minutes.
-- Check that Curser has Bluetooth permission. If it shows **Allow Bluetooth**, tap it.
+- Check that Curser has Bluetooth permission. If the home screen shows **Allow Bluetooth**, tap it.
 - If the home screen shows **Not Supported**, the phone cannot act as a Bluetooth input device. Curser cannot work on it.
 - If the phone was paired with the computer before you installed Curser, remove ("Forget") the pairing on both sides and pair again.
 
