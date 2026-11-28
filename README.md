@@ -1,8 +1,12 @@
 # Curser
 
-Curser turns your Android phone into a Bluetooth trackpad and keyboard for a laptop or tablet. It uses the Android Bluetooth HID Device profile, so the computer sees the phone as an ordinary Bluetooth mouse and keyboard. You install nothing on the computer. Curser detects whether the host is Windows, macOS or iPadOS and maps your gestures to that system. The look is iOS style, and it works in portrait and landscape.
+Curser turns your Android phone into a Bluetooth trackpad and keyboard for a laptop or tablet. It uses the Android Bluetooth HID Device profile, so the computer sees the phone as an ordinary Bluetooth mouse and keyboard. You install nothing on the computer. Curser detects whether the host is Windows, macOS or iPadOS and maps your gestures to that system. The look follows iOS 26, with glass-style controls, and it works in portrait and landscape.
 
 Current version: 1.2.
+
+| Devices | Trackpad and keyboard | Pairing | Settings |
+|---|---|---|---|
+| <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="200" alt="Devices screen with three paired computers and the Pair New Device button"> | <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" width="200" alt="Trackpad screen with the keyboard open"> | <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" width="200" alt="Pair New Device sheet with steps for a Mac"> | <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4.png" width="200" alt="Trackpad settings sheet"> |
 
 ## Features
 
