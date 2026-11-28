@@ -12,7 +12,7 @@ This file is the binding contract between the build, core and UI work. Do not ch
 | Gesture recognition | On the phone, pure Kotlin state machine | Hosts do not accept third-party multi-touch over HID (macOS, iPadOS). Pure code is JVM-testable. |
 | Host OS detection | Score Bluetooth signals (name, class, SDP UUIDs, NumLock LED report), per-device manual override | Bluetooth HID has no "what OS are you" query. Heuristic + override is the honest design. |
 | UI | Jetpack Compose, custom iOS-style components, spring animations | "iPhone animation and theme" on Android. |
-| Language / build | Kotlin 2.0.21, AGP 8.7.3, Gradle 8.11.1, JDK 17, compileSdk 35, targetSdk 35, minSdk 28 | minSdk 28 is the first API with `BluetoothHidDevice`. |
+| Language / build | Kotlin 2.0.21, AGP 8.10.1, Gradle 8.11.1, JDK 17, compileSdk 36, targetSdk 36, minSdk 28 | minSdk 28 is the first API with `BluetoothHidDevice`. |
 | Module layout | Single Gradle module `app`, applicationId and namespace `app.curser` | Smallest thing that works. |
 
 Not in scope: typing through the phone's system keyboard (section 10 adds an in-app keyboard instead), media playback keys, on-screen mouse buttons, foreground service (trackpad only runs while the app is on screen), Wi-Fi transport, high-resolution wheel.

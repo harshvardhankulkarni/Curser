@@ -7,10 +7,10 @@ This guide shows you how to build, test and sign Curser from source.
 | Tool | Version |
 |---|---|
 | JDK | 17 |
-| Android SDK | Platform 35 (`compileSdk` and `targetSdk` are 35, `minSdk` is 28) |
+| Android SDK | Platform 36 (`compileSdk` and `targetSdk` are 36, `minSdk` is 28) |
 | Gradle | 8.11.1, from the Gradle wrapper in the repository. You do not install it yourself. |
 
-The project uses Android Gradle Plugin 8.7.3, Kotlin 2.0.21 and the Compose BOM 2024.12.01.
+The project uses Android Gradle Plugin 8.10.1, Kotlin 2.0.21 and the Compose BOM 2024.12.01.
 
 Tell Gradle where the SDK is. Create `local.properties` in the repository root:
 
@@ -88,6 +88,18 @@ A signed release build needs a `keystore.properties` file in the repository root
 3. Run `gradlew assembleRelease`.
 
 A release build cannot be installed over a debug build, because the signing keys differ. Uninstall the old build from the phone first.
+
+## Google Play bundle
+
+Google Play accepts only Android App Bundles, not APKs:
+
+```
+gradlew bundleRelease
+```
+
+The bundle is written to `app/build/outputs/bundle/release/app-release.aab`. It is signed with the same `keystore.properties` key as the release APK.
+
+In Play App Signing, choose to use your existing app signing key, and upload `curser-release.jks` with the PEPK tool. If Google generates a new key instead, Play builds and GitHub APKs have different signatures, and neither can update the other.
 
 ## Install with adb
 

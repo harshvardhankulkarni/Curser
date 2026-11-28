@@ -62,7 +62,7 @@ The keyboard opens with the keyboard button next to the gear on the trackpad scr
 
 ## Build from source
 
-You need JDK 17 and the Android SDK with platform 35.
+You need JDK 17 and the Android SDK with platform 36.
 
 ```
 git clone https://github.com/harshvardhankulkarni/Curser.git
