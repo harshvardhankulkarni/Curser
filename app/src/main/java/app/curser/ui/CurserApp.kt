@@ -6,6 +6,7 @@ import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.content.pm.ActivityInfo
 import android.os.Build
+import android.provider.Settings
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.ManagedActivityResultLauncher
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -69,11 +70,15 @@ fun CurserApp(controller: TrackpadController) {
     val discoverableLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.StartActivityForResult(),
     ) { controller.refresh() }
+    val bluetoothSettingsLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.StartActivityForResult(),
+    ) { controller.refresh() }
 
     var showPairing by remember { mutableStateOf(false) }
     var showSettings by remember { mutableStateOf(false) }
     var onTrackpad by remember { mutableStateOf(false) }
     var lastHost by remember { mutableStateOf<HostDevice?>(null) }
+    var removed by remember { mutableStateOf<HostDevice?>(null) }
 
     val connection = state.connection
     val isConnected = connection is Connection.Connected
@@ -110,8 +115,30 @@ fun CurserApp(controller: TrackpadController) {
         ) {
             DevicesScreen(
                 state = state,
-                onConnect = { address -> controller.connect(address) },
+                onConnect = { address ->
+                    removed = null
+                    controller.connect(address)
+                },
+                onRemove = { device ->
+                    controller.hideDevice(device.address)
+                    removed = device
+                },
+                removed = removed,
+                onUndoRemove = {
+                    removed?.let { controller.unhideDevice(it.address) }
+                    removed = null
+                },
+                // only reachable from the device list, never while connected: leaving the app stops the HID link
+                onOpenBluetoothSettings = {
+                    removed = null
+                    launchGuarded(
+                        bluetoothSettingsLauncher,
+                        Intent(Settings.ACTION_BLUETOOTH_SETTINGS),
+                        onFail = { controller.refresh() },
+                    )
+                },
                 onPairNew = {
+                    removed = null
                     launchGuarded(
                         discoverableLauncher,
                         Intent(BluetoothAdapter.ACTION_REQUEST_DISCOVERABLE)

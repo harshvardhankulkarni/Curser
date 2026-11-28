@@ -6,7 +6,7 @@ This guide shows you how to pair your phone with a computer, use the trackpad an
 |---|---|---|
 | <img src="../fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="220" alt="Devices screen with three paired computers and the Pair New Device button"> | <img src="../fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" width="220" alt="Trackpad screen with the keyboard open"> | <img src="../fastlane/metadata/android/en-US/images/phoneScreenshots/4.png" width="220" alt="Trackpad settings sheet"> |
 
-Contents: [Pair and connect](#pair-and-connect) | [The trackpad screen](#the-trackpad-screen) | [Gestures](#gestures) | [Settings](#settings) | [Keyboard](#keyboard) | [Landscape](#landscape) | [Troubleshooting](#troubleshooting) | [Limits](#limits)
+Contents: [Pair and connect](#pair-and-connect) | [Remove a computer](#remove-a-computer-from-the-list) | [The trackpad screen](#the-trackpad-screen) | [Gestures](#gestures) | [Settings](#settings) | [Keyboard](#keyboard) | [Landscape](#landscape) | [Troubleshooting](#troubleshooting) | [Limits](#limits)
 
 ## Pair and connect
 
@@ -60,6 +60,15 @@ If the phone was paired with the computer before you installed Curser, remove ("
 3. The trackpad screen opens by itself when the connection is made. If the computer connects first, the trackpad opens as well.
 
 The trackpad only works while Curser is on the screen. If you leave the app, the connection stops. Tap the back arrow at the top left of the trackpad to disconnect and return to the device list.
+
+### Remove a computer from the list
+
+1. Swipe the computer's row in **My Devices** to the left. A red **Remove** button appears. You can also touch and hold the row.
+2. Tap **Remove**. A long swipe all the way to the left removes the computer at once.
+
+Curser hides the computer from its list, but the phone stays paired with it. Android does not let apps unpair devices. To unpair it completely, tap **Open Bluetooth Settings** in the notice that appears, then forget the computer there. Tap **Undo** in the same notice to bring the computer back.
+
+A removed computer shows again by itself if it connects to the phone, or if you forget it and pair it again.
 
 ## The trackpad screen
 

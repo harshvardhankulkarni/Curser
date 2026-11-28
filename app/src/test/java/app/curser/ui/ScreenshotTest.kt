@@ -9,6 +9,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeLeft
 import androidx.compose.ui.test.performClick
 import app.curser.core.BtStatus
 import app.curser.core.Connection
@@ -64,14 +67,14 @@ class ScreenshotTest {
         out.outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
     }
 
-    @Test fun devices() = shot("1-devices") { DevicesScreen(devices, {}, {}, {}, {}) }
+    @Test fun devices() = shot("1-devices") { Devices(devices) }
 
-    @Test fun devicesDark() = shot("1-devices-dark", dark = true) { DevicesScreen(devices, {}, {}, {}, {}) }
+    @Test fun devicesDark() = shot("1-devices-dark", dark = true) { Devices(devices) }
 
-    @Test fun devicesEmpty() = shot("devices-empty") { DevicesScreen(UiState(bt = BtStatus.READY), {}, {}, {}, {}) }
+    @Test fun devicesEmpty() = shot("devices-empty") { Devices(UiState(bt = BtStatus.READY)) }
 
     @Test fun pairing() = shot("4-pairing") {
-        DevicesScreen(devices, {}, {}, {}, {})
+        Devices(devices)
         PairingSheet(visible = true, onDismiss = {}, initialOs = HostOs.MAC)
     }
 
@@ -107,6 +110,19 @@ class ScreenshotTest {
         icon.draw(Canvas(bmp))
         File("build/screenshots/launcher-icon.png").outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
     }
+
+    @Test fun deviceSwiped() = shot(
+        "devices-swiped",
+        before = { compose.onNodeWithText("Office PC").performTouchInput { swipeLeft(startX = centerX, endX = centerX - 300f) } },
+    ) { Devices(devices) }
+
+    @Test fun deviceRemoved() = shot("devices-removed") {
+        Devices(devices.copy(bonded = listOf(mac, ipad)), removed = pc)
+    }
+
+    @Composable
+    private fun Devices(state: UiState, removed: HostDevice? = null) =
+        DevicesScreen(state, {}, {}, {}, {}, onRemove = {}, removed = removed, onUndoRemove = {}, onOpenBluetoothSettings = {})
 
     private fun controller() = TrackpadController(RuntimeEnvironment.getApplication())
 }

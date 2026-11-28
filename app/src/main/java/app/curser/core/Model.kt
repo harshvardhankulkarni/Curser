@@ -4,6 +4,15 @@ enum class HostOs(val label: String) { MAC("Mac"), WINDOWS("Windows"), IPAD("iPa
 
 data class HostDevice(val address: String, val name: String, val os: HostOs)
 
+/**
+ * Splits bonded hosts into the visible list and the hidden set still worth keeping.
+ * A hidden address that is no longer bonded is dropped, so the computer shows again if it is paired anew.
+ */
+fun visibleHosts(bonded: List<HostDevice>, hidden: Set<String>): Pair<List<HostDevice>, Set<String>> {
+    val kept = hidden.filterTo(HashSet()) { a -> bonded.any { it.address == a } }
+    return bonded.filter { it.address !in kept } to kept
+}
+
 enum class BtStatus {
     UNSUPPORTED,
     NO_PERMISSION,

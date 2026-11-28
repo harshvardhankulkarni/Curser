@@ -31,6 +31,7 @@ class TrackpadController(context: Context) {
     private companion object {
         const val PREFS = "curser"
         const val KEY_OS = "os_"
+        const val KEY_HIDDEN = "hidden"
         val HIDDEN_MAJOR_CLASSES = setOf(
             BluetoothClass.Device.Major.AUDIO_VIDEO,
             BluetoothClass.Device.Major.WEARABLE,
@@ -113,6 +114,18 @@ class TrackpadController(context: Context) {
         resetInput(sendZeros = true)
         peripheral.deviceFor(cur.address)?.let { peripheral.disconnect(it) }
         setConnection(Connection.Disconnected)
+    }
+
+    /** Hides a computer from the device list. Android keeps the pairing; only the system Bluetooth settings can remove it. */
+    fun hideDevice(address: String) {
+        if (currentDevice()?.address == address) disconnect()
+        prefs.edit().putStringSet(KEY_HIDDEN, hiddenAddresses() + address).apply()
+        _state.update { it.copy(bonded = bonded()) }
+    }
+
+    fun unhideDevice(address: String) {
+        prefs.edit().putStringSet(KEY_HIDDEN, hiddenAddresses() - address).apply()
+        _state.update { it.copy(bonded = bonded()) }
     }
 
     fun setHostOs(os: HostOs?) {
@@ -256,7 +269,11 @@ class TrackpadController(context: Context) {
     private fun handleConnection(device: BluetoothDevice, st: Int) {
         when (st) {
             BluetoothProfile.STATE_CONNECTING -> setConnection(Connection.Connecting(hostDevice(device)))
-            BluetoothProfile.STATE_CONNECTED -> setConnection(Connection.Connected(hostDevice(device)))
+            BluetoothProfile.STATE_CONNECTED -> {
+                // a hidden computer that connects by itself is clearly wanted again
+                if (device.address in hiddenAddresses()) unhideDevice(device.address)
+                setConnection(Connection.Connected(hostDevice(device)))
+            }
             BluetoothProfile.STATE_DISCONNECTED -> if (currentDevice()?.address == device.address) {
                 setConnection(Connection.Disconnected)
                 main.post { resetInput(sendZeros = false) }
@@ -299,9 +316,18 @@ class TrackpadController(context: Context) {
 
     private fun hostDevice(d: BluetoothDevice) = hostDevice(peripheral.info(d))
 
-    private fun bonded(): List<HostDevice> = peripheral.bondedDevices()
-        .map { peripheral.info(it) }
-        .filter { it.majorClass !in HIDDEN_MAJOR_CLASSES }
-        .map { hostDevice(it) }
-        .sortedBy { it.name.lowercase() }
+    // copy: SharedPreferences forbids changing the returned set
+    private fun hiddenAddresses(): Set<String> = prefs.getStringSet(KEY_HIDDEN, null).orEmpty().toSet()
+
+    private fun bonded(): List<HostDevice> {
+        val all = peripheral.bondedDevices()
+            .map { peripheral.info(it) }
+            .filter { it.majorClass !in HIDDEN_MAJOR_CLASSES }
+            .map { hostDevice(it) }
+            .sortedBy { it.name.lowercase() }
+        val hidden = hiddenAddresses()
+        val (visible, kept) = visibleHosts(all, hidden)
+        if (kept != hidden) prefs.edit().putStringSet(KEY_HIDDEN, kept).apply()
+        return visible
+    }
 }

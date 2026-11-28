@@ -2,7 +2,8 @@ package app.curser.ui.components
 
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
@@ -105,10 +106,12 @@ fun CellDivider(startInset: Dp = 16.dp) {
 }
 
 /** Grouped-list row. Press shows a flat highlight, like UITableViewCell. */
+@OptIn(ExperimentalFoundationApi::class) // combinedClickable with an interaction source
 @Composable
 fun Cell(
     modifier: Modifier = Modifier,
     onClick: (() -> Unit)? = null,
+    onLongClick: (() -> Unit)? = null,
     enabled: Boolean = true,
     role: Role? = Role.Button,
     content: @Composable RowScope.() -> Unit,
@@ -123,11 +126,12 @@ fun Cell(
         .heightIn(min = 52.dp)
         .drawBehind { if (hl > 0f) drawRect(colors.highlight, alpha = hl) }
     if (onClick != null) {
-        m = m.clickable(
+        m = m.combinedClickable(
             interactionSource = source,
             indication = null,
             enabled = enabled,
             role = role,
+            onLongClick = onLongClick,
             onClick = onClick,
         )
     }

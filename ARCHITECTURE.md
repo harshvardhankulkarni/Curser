@@ -115,6 +115,8 @@ class TrackpadController(context: Context) {
     fun connect(address: String)
     fun disconnect()
     fun setHostOs(os: HostOs?)                   // null = back to auto-detect; non-null is saved per device address
+    fun hideDevice(address: String)              // leaves `bonded` out of the list (saved); disconnects it first if it is the host
+    fun unhideDevice(address: String)            // undo; also runs by itself when a hidden host connects
     fun updateSettings(transform: (Settings) -> Settings)   // persists to SharedPreferences
     fun onTouch(frame: TouchFrame)               // main thread
     fun gestureGuide(os: HostOs): List<GestureGuideRow>
@@ -332,6 +334,7 @@ Screens:
 1. **Devices** (home). Large title "Curser".
    - `BtStatus` banners: `NO_PERMISSION` → "Allow Bluetooth" button (requests `BLUETOOTH_CONNECT` + `BLUETOOTH_ADVERTISE` on API 31+). `DISABLED` → "Turn On Bluetooth" (`BluetoothAdapter.ACTION_REQUEST_ENABLE`). `UNSUPPORTED` → plain explanation that this phone cannot act as a Bluetooth input device. Call `controller.refresh()` after each result.
    - Section "My Devices": bonded hosts, each with an OS glyph, name, OS label, and a spinner or "Connected". Tap → `connect(address)`.
+   - Swipe a device row left to reveal a red "Remove" button (long-press opens it too; TalkBack gets a "Remove" custom action). A swipe past 60 % of the row removes at once. Remove calls `hideDevice`: Android offers apps no public way to unpair, so the bond stays. A notice then offers "Open Bluetooth Settings" (`Settings.ACTION_BLUETOOTH_SETTINGS`, launched only from the device list, never while connected) and "Undo" (`unhideDevice`). A hidden address that is no longer bonded is dropped from the hidden set, so a computer that is forgotten and paired again shows normally.
    - Capsule button "Pair New Device", below the list: fires `BluetoothAdapter.ACTION_REQUEST_DISCOVERABLE` (300 s) and opens a sheet with pairing steps per OS (segmented Mac / Windows / iPad). The sheet must state: if the phone was paired with this computer before installing Curser, remove ("Forget") the pairing on both sides and pair again while this screen is open.
    - When `connection` becomes `Connected`, push the Trackpad screen automatically.
 2. **Trackpad**. Immersive sticky full screen (hide status and navigation bars, so Android edge gestures do not steal swipes), keep screen on.
