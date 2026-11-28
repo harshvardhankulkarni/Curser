@@ -14,8 +14,8 @@ android {
         applicationId = "app.curser"
         minSdk = 28
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.1"
     }
 
     // keystore.properties is git-ignored; without it the release build stays unsigned

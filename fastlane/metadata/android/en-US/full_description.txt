@@ -1,0 +1,41 @@
+Curser turns your Android phone into a wireless trackpad and keyboard for your Windows PC, Mac or iPad. It connects over Bluetooth, and the computer sees it as an ordinary Bluetooth mouse and keyboard. You install nothing on the computer: no driver, no server app, no Wi-Fi setup.
+
+Pair once in the computer's Bluetooth settings, then tap the device in Curser to connect.
+
+TRACKPAD
+• Move the pointer with one finger, tap to click
+• Two-finger tap for right click
+• Two-finger scroll and pinch to zoom
+• Tap and drag to move windows and select text
+• Optional three-finger drag
+• Smooth pointer acceleration and adjustable speed
+
+GESTURES THAT MATCH YOUR SYSTEM
+Curser detects whether the computer runs Windows, macOS or iPadOS, and sends that system's own shortcuts:
+• Three and four-finger swipes for Task View, Mission Control, switching desktops and apps
+• On Mac and iPad, four and five-finger pinch opens Launchpad, the desktop or the Home Screen
+• You can set the system yourself for each device
+
+KEYBOARD
+• Full QWERTY layout with digits and symbols pages
+• Sticky Ctrl, Alt, Win (Cmd) and Shift: tap once for the next key, twice to lock
+• Esc, F1 to F12, Print Screen, Insert, Delete, Home, End, Page Up, Page Down, Tab and arrow keys
+• Shortcut buttons such as Copy, Paste and Undo that change with the computer's system
+• Voice input: speak and Curser types the words on the computer
+• Trackpad and keyboard on one screen, in portrait or landscape
+
+MADE TO FEEL NATIVE
+• Clean iOS-style design with smooth motion
+• Haptic feedback
+• Natural or standard scroll direction
+• Full-screen trackpad, so swipes are not taken by the phone's own gestures
+
+PRIVATE BY DESIGN
+Curser has no ads, no account and no analytics, and it does not use the internet. Your touches and key presses go only over Bluetooth to the computer you paired.
+
+REQUIREMENTS
+• Android 9 or newer, with support for the Bluetooth HID Device profile. Most recent phones include it, but some do not. Curser cannot work on those phones.
+• A Windows PC, Mac or iPad with Bluetooth
+• Set the computer's keyboard layout to US English, because the phone sends key positions
+
+Curser is free and open source. The source code and user guide are at github.com/harshvardhankulkarni/Curser
