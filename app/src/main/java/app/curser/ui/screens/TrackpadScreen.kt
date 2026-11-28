@@ -6,6 +6,7 @@ import android.content.ContextWrapper
 import android.os.Build
 import android.os.SystemClock
 import android.view.HapticFeedbackConstants
+import android.view.InputDevice
 import android.view.View
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
@@ -126,6 +127,12 @@ fun TrackpadScreen(
     // A finger still down when we leave would otherwise leave a button held in core.
     DisposableEffect(controller) {
         onDispose { controller.onTouch(TouchFrame(SystemClock.uptimeMillis(), emptyList())) }
+    }
+
+    // Deliver each touch sample on arrival instead of once per frame: up to a frame less cursor lag.
+    DisposableEffect(view) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) view.requestUnbufferedDispatch(InputDevice.SOURCE_TOUCHSCREEN)
+        onDispose { if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) view.requestUnbufferedDispatch(0) }
     }
 
     val glows = remember { mutableStateListOf<Glow>() }

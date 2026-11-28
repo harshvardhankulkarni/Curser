@@ -1,0 +1,3 @@
+# shortcut: compiles all app code ahead of time; the app is small. Generate a real profile with a macrobenchmark module when a test phone is available.
+Lapp/curser/**;
+HSPLapp/curser/**;->**(**)**
