@@ -10,6 +10,12 @@
     return new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
   }
   function version(tag) { return tag.replace(/^v/, ""); }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text) e.textContent = text;
+    return e;
+  }
 
   // Keeps only published releases that carry an APK, newest first.
   function usable(list) {
@@ -17,12 +23,12 @@
       var apk = (r.assets || []).filter(function (a) {
         return /\.apk$/.test(a.name) && a.browser_download_url.indexOf("https://github.com/") === 0;
       })[0];
-      return apk && { tag: r.tag_name, date: r.published_at, notes: r.html_url, url: apk.browser_download_url, name: apk.name, bytes: apk.size };
+      return apk && { tag: r.tag_name, date: r.published_at, notes: r.html_url, url: apk.browser_download_url, bytes: apk.size };
     }).filter(Boolean);
   }
 
   function setText(sel, text) {
-    document.querySelectorAll(sel).forEach(function (el) { el.textContent = text; });
+    document.querySelectorAll(sel).forEach(function (e) { e.textContent = text; });
   }
 
   function show(releases) {
@@ -37,26 +43,14 @@
     var list = document.getElementById("versions");
     if (!list) return;
     list.textContent = "";
-    releases.forEach(function (r, i) {
-      var li = document.createElement("li");
-      var tag = document.createElement("span");
-      tag.className = "tag";
-      tag.textContent = version(r.tag);
-      if (i === 0) {
-        var badge = document.createElement("span");
-        badge.className = "badge";
-        badge.textContent = "Latest";
-        tag.appendChild(badge);
-      }
-      var meta = document.createElement("span");
-      meta.className = "meta";
-      meta.textContent = day(r.date) + ", " + size(r.bytes);
-      var get = document.createElement("a");
-      get.className = "get";
+    releases.forEach(function (r) {
+      var li = el("li");
+      var grow = el("span", "grow");
+      grow.append(el("span", "title", "Curser " + version(r.tag)), el("span", "sub", day(r.date) + ", " + size(r.bytes)));
+      var get = el("a", "get", "Download");
       get.href = r.url;
-      get.textContent = "Download";
       get.setAttribute("aria-label", "Download Curser " + version(r.tag));
-      li.append(tag, meta, get);
+      li.append(grow, get);
       list.appendChild(li);
     });
   }
@@ -67,7 +61,7 @@
       var cached = JSON.parse(sessionStorage.getItem(CACHE) || "null");
       if (cached) return show(cached);
     } catch (e) { /* storage blocked: fetch instead */ }
-    // On failure the links already in the page stay, so nothing else to do.
+    // On failure the links already in the page stay.
     fetch(API, { headers: { Accept: "application/vnd.github+json" } })
       .then(function (res) { return res.ok ? res.json() : []; })
       .then(function (data) {
@@ -78,94 +72,132 @@
       .catch(function () {});
   }
 
-  // Trackpad demo: drag on the slab, the pointer moves on the screen; a short tap clicks.
+  // Trackpad demo. The slab copies the app's trackpad screen; the pointer it moves runs over this page.
   function demo() {
-    var pad = document.querySelector(".pad");
-    var screen = document.querySelector(".screen");
-    if (!pad || !screen) return;
-    var pointer = screen.querySelector(".pointer");
-    var touch = pad.querySelector(".touch");
-    var hint = pad.querySelector("span");
-    var wins = screen.querySelectorAll(".win");
-    var x = 0, y = 0, last = null, start = null, travel = 0;
+    var slab = document.querySelector(".slab");
+    var pointer = document.querySelector(".vpointer");
+    if (!slab || !pointer) return;
+    var pill = document.querySelector(".pill");
+    var pillText = pill.querySelector(".pill-text");
+    var restingText = pillText.textContent;
+    var glows = slab.querySelectorAll(".touch");
+    var vp = { x: innerWidth / 2, y: innerHeight / 2 };
+    var fingers = new Map();
+    var gesture = null, hover = null, idleTimer = 0, pillTimer = 0;
 
     function place() {
-      var w = screen.clientWidth, h = screen.clientHeight;
-      x = Math.max(0, Math.min(w - 4, x));
-      y = Math.max(0, Math.min(h - 4, y));
-      pointer.style.transform = "translate(" + x + "px," + y + "px)";
+      vp.x = Math.max(0, Math.min(innerWidth - 2, vp.x));
+      vp.y = Math.max(0, Math.min(innerHeight - 2, vp.y));
+      pointer.style.transform = "translate(" + vp.x + "px," + vp.y + "px)";
     }
-    function centre() { x = screen.clientWidth * 0.62; y = screen.clientHeight * 0.3; place(); }
-
+    function wake() {
+      pointer.classList.remove("idle");
+      clearTimeout(idleTimer);
+      idleTimer = setTimeout(function () { pointer.classList.add("idle"); }, 5000);
+    }
+    function label(text) {
+      pillText.textContent = text;
+      pill.classList.add("labelled");
+      clearTimeout(pillTimer);
+      // The app shows a gesture label for 900 ms, then the device name again.
+      pillTimer = setTimeout(function () { pillText.textContent = restingText; pill.classList.remove("labelled"); }, 900);
+    }
     function move(dx, dy) {
-      // Faster finger, further pointer: the same idea as the app's acceleration.
-      var gain = (screen.clientWidth / pad.clientWidth) * (1 + Math.min(Math.hypot(dx, dy) / 12, 1.2));
-      x += dx * gain;
-      y += dy * gain;
+      var base = Math.max(1.2, Math.min(2.6, (innerWidth / slab.clientWidth) * 0.7));
+      var gain = base * (1 + Math.min(Math.hypot(dx, dy) / 10, 1.5));
+      vp.x += dx * gain;
+      vp.y += dy * gain;
       place();
+      wake();
     }
-
+    function ring() {
+      var r = el("span", "vclick");
+      r.style.left = vp.x + "px";
+      r.style.top = vp.y + "px";
+      document.body.appendChild(r);
+      setTimeout(function () { r.remove(); }, 450);
+      wake();
+      if (navigator.vibrate) navigator.vibrate(8);
+    }
     function click() {
-      var ring = document.createElement("span");
-      ring.className = "ripple";
-      ring.style.left = x + "px";
-      ring.style.top = y + "px";
-      screen.appendChild(ring);
-      setTimeout(function () { ring.remove(); }, 500);
-      var s = screen.getBoundingClientRect();
-      wins.forEach(function (win) {
-        var r = win.getBoundingClientRect();
-        var hit = x + s.left >= r.left && x + s.left <= r.right && y + s.top >= r.top && y + s.top <= r.bottom;
-        win.classList.toggle("picked", hit);
-      });
+      ring();
+      label("Click");
+      var hit = document.elementFromPoint(vp.x, vp.y);
+      var target = hit && hit.closest("a, button");
+      if (target && !slab.contains(target)) target.click();
+    }
+    function rightClick() { ring(); label("Right Click"); }
+    function glow(i, e) {
+      var g = glows[i];
+      if (!g) return;
+      var r = slab.getBoundingClientRect();
+      g.style.left = e.clientX - r.left + "px";
+      g.style.top = e.clientY - r.top + "px";
+      g.classList.add("on");
     }
 
-    function glow(e) {
-      var r = pad.getBoundingClientRect();
-      touch.style.left = e.clientX - r.left + "px";
-      touch.style.top = e.clientY - r.top + "px";
-    }
+    slab.addEventListener("contextmenu", function (e) { e.preventDefault(); });
 
-    pad.addEventListener("pointerdown", function (e) {
-      try { pad.setPointerCapture(e.pointerId); } catch (err) { /* pointer already gone */ }
-      last = { x: e.clientX, y: e.clientY };
-      start = Date.now();
-      travel = 0;
-      glow(e);
-      pad.classList.add("active");
-      if (hint) hint.hidden = true;
+    slab.addEventListener("pointerdown", function (e) {
+      if (e.pointerType === "mouse" && e.button === 2) return rightClick();
+      try { slab.setPointerCapture(e.pointerId); } catch (err) { /* pointer already gone */ }
+      if (!fingers.size) gesture = { start: Date.now(), travel: 0, most: 0, scrolled: false };
+      var used = []; fingers.forEach(function (f) { used.push(f.i); });
+      var i = used.indexOf(0) < 0 ? 0 : 1;
+      fingers.set(e.pointerId, { x: e.clientX, y: e.clientY, i: i });
+      gesture.most = Math.max(gesture.most, fingers.size);
+      glow(i, e);
+      wake();
     });
-    pad.addEventListener("pointermove", function (e) {
-      if (!last) {
+
+    slab.addEventListener("pointermove", function (e) {
+      var f = fingers.get(e.pointerId);
+      if (!f) {
         // A mouse moves the pointer without a press, like a real trackpad.
         if (e.pointerType !== "mouse") return;
-        last = { x: e.clientX, y: e.clientY };
+        if (hover) move(e.clientX - hover.x, e.clientY - hover.y);
+        hover = { x: e.clientX, y: e.clientY };
         return;
       }
-      var dx = e.clientX - last.x, dy = e.clientY - last.y;
-      last = { x: e.clientX, y: e.clientY };
-      travel += Math.abs(dx) + Math.abs(dy);
-      if (pad.classList.contains("active")) glow(e);
-      move(dx, dy);
+      var dx = e.clientX - f.x, dy = e.clientY - f.y;
+      f.x = e.clientX;
+      f.y = e.clientY;
+      gesture.travel += Math.abs(dx) + Math.abs(dy);
+      glow(f.i, e);
+      if (fingers.size === 1) {
+        move(dx, dy);
+      } else {
+        // Two fingers scroll the page; content follows the fingers.
+        window.scrollBy(0, -dy * 2 / fingers.size);
+        if (!gesture.scrolled && gesture.travel > 12) { gesture.scrolled = true; label("Scroll"); }
+      }
     });
-    function end() {
-      if (start && travel < 8 && Date.now() - start < 300) click();
-      start = null;
-      last = null;
-      pad.classList.remove("active");
+
+    function lift(e) {
+      var f = fingers.get(e.pointerId);
+      if (!f) return;
+      fingers.delete(e.pointerId);
+      if (glows[f.i]) glows[f.i].classList.remove("on");
+      hover = e.pointerType === "mouse" ? { x: e.clientX, y: e.clientY } : null;
+      if (fingers.size || !gesture) return;
+      var quick = Date.now() - gesture.start < 300 && gesture.travel < 10;
+      if (quick && gesture.most === 1) click();
+      else if (quick && gesture.most === 2) rightClick();
+      gesture = null;
     }
-    pad.addEventListener("pointerup", end);
-    pad.addEventListener("pointercancel", end);
-    pad.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse" && !start) last = null; });
+    slab.addEventListener("pointerup", lift);
+    slab.addEventListener("pointercancel", lift);
+    slab.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") hover = null; });
 
-    pad.addEventListener("keydown", function (e) {
-      var step = 14, keys = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] };
-      if (keys[e.key]) { x += keys[e.key][0]; y += keys[e.key][1]; place(); e.preventDefault(); }
+    slab.addEventListener("keydown", function (e) {
+      var step = 18, keys = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] };
+      if (keys[e.key]) { vp.x += keys[e.key][0]; vp.y += keys[e.key][1]; place(); wake(); e.preventDefault(); }
       else if (e.key === "Enter" || e.key === " ") { click(); e.preventDefault(); }
+      else if (e.key === "Escape") { pointer.classList.add("idle"); }
     });
 
-    centre();
     window.addEventListener("resize", place);
+    place();
   }
 
   loadReleases();
