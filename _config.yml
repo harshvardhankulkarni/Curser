@@ -1,0 +1,16 @@
+title: Curser
+description: Use your Android phone as a Bluetooth trackpad and keyboard for Windows, macOS and iPadOS.
+baseurl: /Curser
+url: https://harshvardhankulkarni.github.io
+repo: https://github.com/harshvardhankulkarni/Curser
+
+# Only the site and the files it links to are published.
+exclude:
+  - app
+  - gradle
+  - gradlew
+  - gradlew.bat
+  - build.bat
+  - "*.gradle.kts"
+  - gradle.properties
+  - art/feature-graphic.html

@@ -25,8 +25,8 @@ Current version: 1.4. Website: <https://harshvardhankulkarni.github.io/Curser/>
 
 ## Install
 
-1. Open the [Releases page](https://github.com/harshvardhankulkarni/Curser/releases) on your phone.
-2. Download `Curser-1.3.apk`.
+1. Open the [download page](https://harshvardhankulkarni.github.io/Curser/download.html) on your phone. It also lists every older version.
+2. Tap **Download APK**.
 3. Open the file. Allow "install unknown apps" for your browser or file manager when Android asks.
 4. If you installed a debug build before, uninstall it first. A release build cannot be installed over a debug build.
 

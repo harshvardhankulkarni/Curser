@@ -39,3 +39,5 @@ REQUIREMENTS
 • Set the computer's keyboard layout to US English, because the phone sends key positions
 
 Curser is free and open source. The source code and user guide are at github.com/harshvardhankulkarni/Curser
+
+Privacy policy: https://harshvardhankulkarni.github.io/Curser/docs/PRIVACY.html
